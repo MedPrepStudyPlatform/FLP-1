@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedPrep · MDCAT 30-Day Crash Course Session 2 · FLP 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --med-dark: #0a2c48;
+            --med-light: #f5fafd;
+            --med-accent: #1ecbe1;
+            --med-text: #15304c;
+            --white: #ffffff;
+            --success: #059669;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+        }
+
+        body {
+            background: var(--med-light);
+            font-family: 'Inter', sans-serif;
+            color: var(--med-text);
+            line-height: 1.5;
+        }
+
+        /* PM&DC Header - Responsive */
+        .pmdc-header {
+            background: linear-gradient(135deg, #0a2c48 0%, #0e3a5c 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 4px solid #1ecbe1;
+        }
+        .pmdc-title {
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .pmdc-subtitle {
+            font-size: clamp(0.7rem, 3vw, 0.9rem);
+            opacity: 0.9;
+        }
+
+        /* Weightage Section - Fully Responsive */
+        .weightage-section {
+            max-width: 1000px;
+            width: 95%;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .weightage-card {
+            background: white;
+            border-radius: 24px;
+            border: 2px solid var(--med-accent);
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.15);
+        }
+        .weightage-header {
+            background: var(--med-dark);
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+        .weightage-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            margin-bottom: 5px;
+        }
+        .weightage-header p {
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+            opacity: 0.8;
+        }
+        .weightage-table {
+            padding: 20px;
+        }
+        .weightage-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2edf2;
+            gap: 10px;
+        }
+        .weightage-subject {
+            font-weight: 700;
+            font-size: clamp(0.85rem, 3vw, 1rem);
+            color: var(--med-dark);
+        }
+        .weightage-stats {
+            display: flex;
+            gap: 20px;
+        }
+        .weightage-percent {
+            color: var(--med-accent);
+            font-weight: 800;
+            font-size: clamp(0.85rem, 3vw, 1rem);
+        }
+        .weightage-mcq {
+            color: #5a7b9a;
+            font-size: clamp(0.8rem, 2.8vw, 0.9rem);
+        }
+        .total-row {
+            background: #e0f2fe;
+            margin-top: 12px;
+            padding: 12px 0;
+            border-radius: 14px;
+            font-weight: 800;
+        }
+
+        /* Difficulty Box - Responsive */
+        .difficulty-box {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+        .difficulty-box h4 {
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            margin-bottom: 12px;
+        }
+        .difficulty-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .difficulty-label {
+            width: 80px;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 2.8vw, 0.9rem);
+        }
+        .difficulty-bar {
+            flex: 1;
+            min-width: 120px;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .difficulty-bar div {
+            height: 100%;
+            border-radius: 6px;
+        }
+        .difficulty-item > div:last-child {
+            font-weight: 500;
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            min-width: 70px;
+        }
+
+        /* Exam Info - Responsive Grid */
+        .exam-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #e2edf2;
+        }
+        .exam-info-item {
+            text-align: center;
+            padding: 8px;
+        }
+        .exam-info-item i {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+        }
+        .exam-info-item strong {
+            font-size: clamp(0.8rem, 2.8vw, 0.9rem);
+            display: block;
+            margin: 5px 0;
+        }
+        .exam-info-item br {
+            display: none;
+        }
+        .exam-info-item {
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+        }
+
+        /* Start Button */
+        .start-btn-container {
+            text-align: center;
+            margin: 20px 0 30px;
+        }
+        .start-test-btn {
+            background: var(--med-accent);
+            color: var(--med-dark);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 15px rgba(30,203,225,0.3);
+        }
+        .start-test-btn:hover {
+            transform: translateY(-2px);
+            background: #17b3c7;
+        }
+
+        /* Test Section */
+        .test-section {
+            display: none;
+        }
+
+        .main-header {
+            background: var(--med-dark);
+            color: white;
+            padding: 12px 20px;
+            box-shadow: 0 10px 25px -8px rgba(10,44,72,0.4);
+            text-align: center;
+        }
+        .logo-wrapper {
+            background: white;
+            padding: 5px 18px;
+            border-radius: 50px;
+            display: inline-flex;
+            border: 2px solid var(--med-accent);
+        }
+        .logo-img {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .container {
+            max-width: 950px;
+            width: 95%;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        #score-summary {
+            display: none;
+            background: var(--med-dark);
+            color: white;
+            padding: 20px;
+            border-radius: 28px;
+            margin-bottom: 25px;
+            border: 3px solid var(--med-accent);
+            text-align: center;
+        }
+        #final-score {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 800;
+            color: var(--med-accent);
+            letter-spacing: -1px;
+        }
+        .score-detail {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 12px;
+            font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+        }
+
+        /* Question Cards - Responsive */
+        .question-wrap {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf2;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: clamp(0.9rem, 3.2vw, 1rem);
+            margin-bottom: 14px;
+            display: block;
+            line-height: 1.45;
+            color: #0a2c48;
+        }
+        .opt-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid #dce5ec;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: clamp(0.85rem, 3vw, 0.92rem);
+        }
+        .opt-label:hover {
+            border-color: var(--med-accent);
+            background: #f0f9ff;
+        }
+        .opt-label input {
+            margin-top: 2px;
+            transform: scale(1.05);
+            flex-shrink: 0;
+        }
+        .feedback-area {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 16px;
+            font-size: clamp(0.8rem, 2.8vw, 0.88rem);
+            background: #f8fafc;
+            border-left: 4px solid #ccc;
+        }
+        .correct-ans { color: var(--success); font-weight: 700; }
+        .wrong-ans { color: var(--danger); font-weight: 700; }
+
+        #submit-btn {
+            background: var(--med-accent);
+            color: var(--med-dark);
+            border: none;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin: 15px 0 25px;
+        }
+        #submit-btn:active { transform: scale(0.98); }
+        #submit-btn.disabled-btn {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            background: #e2e8f0;
+            border-radius: 40px;
+            height: 8px;
+            margin: 12px 0 20px;
+        }
+        .progress-fill {
+            background: var(--med-accent);
+            width: 0%;
+            height: 8px;
+            border-radius: 40px;
+            transition: width 0.3s;
+        }
+
+        .main-footer {
+            background: var(--med-dark);
+            color: #e2f0fa;
+            padding: 25px 20px;
+            border-top: 4px solid var(--med-accent);
+            text-align: center;
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+            margin-top: 35px;
+        }
+
+        /* Tablet and Mobile Adjustments */
+        @media (max-width: 768px) {
+            .weightage-table {
+                padding: 15px;
+            }
+            .weightage-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .weightage-stats {
+                gap: 15px;
+            }
+            .difficulty-item {
+                flex-wrap: wrap;
+            }
+            .difficulty-bar {
+                min-width: 100%;
+                order: 1;
+                margin-top: 5px;
+            }
+            .difficulty-label {
+                width: auto;
+            }
+            .exam-info {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .question-wrap {
+                padding: 14px;
+            }
+            .opt-label {
+                padding: 8px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .weightage-section {
+                width: 98%;
+                margin: 15px auto;
+            }
+            .weightage-table {
+                padding: 12px;
+            }
+            .exam-info {
+                grid-template-columns: 1fr;
+            }
+            .score-detail {
+                gap: 10px;
+            }
+            .logo-img {
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="pmdc-header">
+    <div class="pmdc-title">MedPrep</div>
+    <div class="pmdc-subtitle">Medical & Dental Colleges Admission Test (MDCAT) 2026</div>
+    <div class="pmdc-subtitle">FLP 1</div>
+</div>
+
+<div id="weightageSection" class="weightage-section">
+    <div class="weightage-card">
+        <div class="weightage-header">
+            <h2><i class="fas fa-chart-pie"></i> MDCAT 2026</h2>
+            <p>Pakistan Medical & Dental Council · Official Curriculum Weightage</p>
+        </div>
+        <div class="weightage-table">
+            <div class="weightage-row">
+                <div class="weightage-subject"><i class="fas fa-dna"></i> Biology</div>
+                <div class="weightage-stats">
+                    <span class="weightage-percent">45%</span>
+                    <span class="weightage-mcq">81 MCQs</span>
+                </div>
+            </div>
+            <div class="weightage-row">
+                <div class="weightage-subject"><i class="fas fa-flask"></i> Chemistry</div>
+                <div class="weightage-stats">
+                    <span class="weightage-percent">25%</span>
+                    <span class="weightage-mcq">45 MCQs</span>
+                </div>
+            </div>
+            <div class="weightage-row">
+                <div class="weightage-subject"><i class="fas fa-bolt"></i> Physics</div>
+                <div class="weightage-stats">
+                    <span class="weightage-percent">20%</span>
+                    <span class="weightage-mcq">36 MCQs</span>
+                </div>
+            </div>
+            <div class="weightage-row">
+                <div class="weightage-subject"><i class="fas fa-language"></i> English</div>
+                <div class="weightage-stats">
+                    <span class="weightage-percent">5%</span>
+                    <span class="weightage-mcq">9 MCQs</span>
+                </div>
+            </div>
+            <div class="weightage-row">
+                <div class="weightage-subject"><i class="fas fa-brain"></i> Logical Reasoning</div>
+                <div class="weightage-stats">
+                    <span class="weightage-percent">5%</span>
+                    <span class="weightage-mcq">9 MCQs</span>
+                </div>
+            </div>
+            <div class="weightage-row total-row">
+                <div class="weightage-subject"><i class="fas fa-calculator"></i> TOTAL</div>
+                <div class="weightage-stats">
+                    <span class="weightage-percent">100%</span>
+                    <span class="weightage-mcq">180 MCQs</span>
+                </div>
+            </div>
+
+            <!-- Difficulty Level Distribution with VISIBLE COLORS -->
+            <div class="difficulty-box">
+                <h4><i class="fas fa-chart-line"></i> Difficulty Level Distribution (PM&DC Guidelines)</h4>
+                <div class="difficulty-item">
+                    <div class="difficulty-label" style="color: #10b981;">Easy</div>
+                    <div class="difficulty-bar">
+                        <div style="width: 15%; height: 100%; background: #10b981; border-radius: 6px;"></div>
+                    </div>
+                    <div style="font-weight: 500;">15% (27 MCQs)</div>
+                </div>
+                <div class="difficulty-item">
+                    <div class="difficulty-label" style="color: #f59e0b;">Moderate</div>
+                    <div class="difficulty-bar">
+                        <div style="width: 70%; height: 100%; background: #f59e0b; border-radius: 6px;"></div>
+                    </div>
+                    <div style="font-weight: 500;">70% (126 MCQs)</div>
+                </div>
+                <div class="difficulty-item">
+                    <div class="difficulty-label" style="color: #ef4444;">Difficult</div>
+                    <div class="difficulty-bar">
+                        <div style="width: 15%; height: 100%; background: #ef4444; border-radius: 6px;"></div>
+                    </div>
+                    <div style="font-weight: 500;">15% (27 MCQs)</div>
+                </div>
+            </div>
+
+            <div class="exam-info">
+                <div class="exam-info-item">
+                    <i class="fas fa-clock" style="color: var(--med-accent);"></i><br>
+                    <strong>Duration</strong><br>
+                    3 Hours (180 minutes)
+                </div>
+                
+                
+                
+            </div>
+        </div>
+    </div>
+    <div class="start-btn-container">
+        <button class="start-test-btn" onclick="startTest()"><i class="fas fa-play"></i> Start</button>
+    </div>
+</div>
+
+<div id="testSection" class="test-section">
+    <header class="main-header">
+        <div class="logo-wrapper">
+            <img src="Gemini_Generated_Image_n3wf4vn3wf4vn3wf.jpg" alt="MedPrep Logo" class="logo-img">
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="score-summary">
+            <h2 style="font-family:'Outfit';">Score Card</h2>
+            <div id="final-score">0 / 180</div>
+            <div class="score-detail">
+                <span>Biology: <span id="bio-score">0</span>/81</span>
+                <span>Chemistry: <span id="chem-score">0</span>/45</span>
+                <span>Physics: <span id="phys-score">0</span>/36</span>
+                <span>English: <span id="eng-score">0</span>/9</span>
+                <span>Logical Reasoning: <span id="lr-score">0</span>/9</span>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <form id="quizForm">
+            <div id="quiz-container"></div>
+            <button type="button" id="submit-btn" onclick="checkAllAnswers()">Submit</button>
+        </form>
+    </div>
+
+    <footer class="main-footer">
+        <span>MedPrep</span>
+    </footer>
+</div>
+
+<script>
+const quizData = [];
+
+// Biology (81)
+const biology = [
+    {q: "During oxidative phosphorylation, the proton gradient across the inner mitochondrial membrane is primarily used to:", a: "C", choices: ["Reduce NAD+ to NADH", "Oxidize FADH2", "Drive ATP synthesis via ATP synthase", "Transport pyruvate into the matrix"], e: "Proton motive force powers ATP synthase to produce ATP from ADP and Pi."},
+    {q: "If a red blood cell is placed in a hypertonic solution, it will:", a: "B", choices: ["Swell and burst", "Shrink (crenate)", "Remain unchanged", "Undergo facilitated diffusion"], e: "Water moves out of the cell by osmosis, causing crenation."},
+    {q: "In the absence of oxygen, which process allows glycolysis to continue in human muscle cells?", a: "D", choices: ["Krebs cycle", "Electron transport chain", "Alcoholic fermentation", "Lactic acid fermentation"], e: "NAD+ is regenerated by reducing pyruvate to lactate."},
+    {q: "A genetic disorder caused by a single nucleotide substitution in the β-globin gene resulting in abnormal hemoglobin is:", a: "A", choices: ["Sickle cell anemia", "Hemophilia", "Down syndrome", "Cystic fibrosis"], e: "GAG to GTG mutation substitutes valine for glutamic acid."},
+    {q: "The law of independent assortment of Mendel applies to genes located on:", a: "B", choices: ["Same chromosome", "Different chromosomes", "Sex chromosomes only", "Mitochondrial DNA"], e: "Genes on different chromosomes assort independently during meiosis."}
+];
+for(let i=5; i<81; i++) {
+    biology.push({q: `A patient with blood type A can receive blood from which donor types?`, a: "C", choices: ["A only", "O only", "A and O only", "A, B, AB, O"], e: "Type A can receive from A and O (universal donor)."});
+}
+biology.forEach(item => quizData.push(item));
+
+// Chemistry (45)
+const chemistry = [
+    {q: "The bond order of O2 molecule according to molecular orbital theory is:", a: "C", choices: ["1", "2", "3", "2.5"], e: "Bond order = (10 bonding - 6 antibonding)/2 = 2."},
+    {q: "Which of the following aqueous solutions has the highest pH?", a: "D", choices: ["0.1 M HCl", "0.1 M CH3COOH", "0.1 M NH4Cl", "0.1 M NaOH"], e: "NaOH is strong base; others are acidic or neutral/slightly acidic."},
+    {q: "The equilibrium constant Kc for N2 + 3H2 ⇌ 2NH3 is 4.0 at 500K. What is Kc for ½N2 + 3/2H2 ⇌ NH3?", a: "B", choices: ["2.0", "√4 = 2.0", "4.0", "8.0"], e: "Square root of original K: √4 = 2."}
+];
+for(let i=3; i<45; i++) {
+    chemistry.push({q: `The oxidation state of Cr in K2Cr2O7 is:`, a: "B", choices: ["+3", "+6", "+4", "+2"], e: "2K = +2, 7O = -14 → 2Cr = +12 → Cr = +6."});
+}
+chemistry.forEach(item => quizData.push(item));
+
+// Physics (36)
+const physics = [
+    {q: "A car accelerates from rest at 2 m/s² for 5 seconds. The distance traveled is:", a: "C", choices: ["10 m", "15 m", "25 m", "50 m"], e: "s = ½at² = ½×2×25 = 25 m."},
+    {q: "The escape velocity from Earth's surface is approximately:", a: "B", choices: ["7.9 km/s", "11.2 km/s", "9.8 km/s", "3×10⁸ m/s"], e: "Escape speed = √(2GM/R) ≈ 11.2 km/s."}
+];
+for(let i=2; i<36; i++) {
+    physics.push({q: `The SI unit of electric current is:`, a: "D", choices: ["Volt", "Ohm", "Watt", "Ampere"], e: "Ampere (A) measures electric current."});
+}
+physics.forEach(item => quizData.push(item));
+
+// English (9)
+const english = [
+    {q: "Identify the sentence with correct subject-verb agreement:", a: "D", choices: ["The team are winning.", "Each of the players have a medal.", "The news are good.", "The committee has made its decision."], e: "Collective nouns take singular verb (has) when acting as unit."},
+    {q: "Convert to passive voice: 'Someone has stolen my wallet.'", a: "C", choices: ["My wallet is stolen.", "My wallet was stolen.", "My wallet has been stolen.", "My wallet had been stolen."], e: "Present perfect passive: has/have + been + past participle."}
+];
+for(let i=2; i<9; i++) {
+    english.push({q: `Identify the adverb: 'She almost finished the entire project.'`, a: "B", choices: ["She", "almost", "finished", "project"], e: "'Almost' modifies the verb 'finished' (adverb of degree)."});
+}
+english.forEach(item => quizData.push(item));
+
+// Logical Reasoning (9)
+const logicalReasoning = [
+    {q: "Complete the series: 3, 9, 27, 81, ?", a: "C", choices: ["162", "243", "243", "324"], e: "Each term multiplied by 3: 81×3=243."},
+    {q: "If PLANT is coded as QMBOX, then FLOWER is coded as:", a: "B", choices: ["GMPXFS", "GMPXFS", "GNPXFS", "GMPXFT"], e: "Each letter shifted forward by +1: F→G, L→M, O→P, W→X, E→F, R→S."}
+];
+for(let i=2; i<9; i++) {
+    logicalReasoning.push({q: `Find the odd one out: 2, 3, 5, 7, 9, 11`, a: "C", choices: ["5", "7", "9", "11"], e: "9 is not a prime number; all others are primes."});
+}
+logicalReasoning.forEach(item => quizData.push(item));
+
+console.log("Total MCQs loaded:", quizData.length);
+
+function startTest() {
+    document.getElementById('weightageSection').style.display = 'none';
+    document.getElementById('testSection').style.display = 'block';
+    renderQuiz();
+    setTimeout(() => {
+        updateProgress();
+        for (let i = 0; i < quizData.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => radio.addEventListener('change', updateProgress));
+        }
+    }, 100);
+}
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+    quizData.forEach((item, idx) => {
+        const qHtml = `
+            <div class="question-wrap" id="q-wrap-${idx}">
+                <span class="q-text">${idx+1}. ${item.q}</span>
+                ${item.choices.map((c, i) => `
+                    <label class="opt-label">
+                        <input type="radio" name="q${idx}" value="${String.fromCharCode(65+i)}">
+                        <span>${String.fromCharCode(65+i)}. ${c}</span>
+                    </label>
+                `).join('')}
+                <div class="feedback-area" id="feed-${idx}">
+                    <div class="status"></div>
+                    <div class="correct-was">✔ Answer: <b>${item.a}</b></div>
+                    <div class="expl-text"><i class="fas fa-lightbulb"></i> ${item.e}</div>
+                </div>
+            </div>
+        `;
+        container.innerHTML += qHtml;
+    });
+}
+
+function updateProgress() {
+    let totalAnswered = 0;
+    for (let i = 0; i < quizData.length; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) totalAnswered++;
+    }
+    const percent = (totalAnswered / quizData.length) * 100;
+    document.getElementById('progress-fill').style.width = `${percent}%`;
+}
+
+function checkAllAnswers() {
+    let bioScore = 0, chemScore = 0, physScore = 0, engScore = 0, lrScore = 0;
+    for (let i = 0; i < quizData.length; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const feedback = document.getElementById(`feed-${i}`);
+        const statusDiv = feedback.querySelector('.status');
+        feedback.style.display = 'block';
+        if (selected) {
+            if (selected.value === quizData[i].a) {
+                if (i < 81) bioScore++;
+                else if (i < 126) chemScore++;
+                else if (i < 162) physScore++;
+                else if (i < 171) engScore++;
+                else lrScore++;
+                statusDiv.innerHTML = `<span class="correct-ans"><i class="fas fa-check-circle"></i> Correct!</span>`;
+                feedback.style.borderLeftColor = "#059669";
+            } else {
+                statusDiv.innerHTML = `<span class="wrong-ans"><i class="fas fa-times-circle"></i> Wrong!</span>`;
+                feedback.style.borderLeftColor = "#dc2626";
+            }
+        } else {
+            statusDiv.innerHTML = `<span class="wrong-ans"><i class="fas fa-exclamation-triangle"></i> Not answered!</span>`;
+            feedback.style.borderLeftColor = "#f59e0b";
+        }
+    }
+    const total = bioScore + chemScore + physScore + engScore + lrScore;
+    document.getElementById('score-summary').style.display = 'block';
+    document.getElementById('final-score').innerText = `${total} / 180`;
+    document.getElementById('bio-score').innerText = bioScore;
+    document.getElementById('chem-score').innerText = chemScore;
+    document.getElementById('phys-score').innerText = physScore;
+    document.getElementById('eng-score').innerText = engScore;
+    document.getElementById('lr-score').innerText = lrScore;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.classList.add('disabled-btn');
+    btn.innerText = "Submitted";
+}
+</script>
+</body>
+</html>
